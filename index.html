@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYUNDAI STEEL | 현대제철 소개 (교육용 프로토타입)</title>
+<meta name="description" content="현대제철 소개 한 페이지 MVP - 교육용 프로토타입">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<script>
+/* =========================================================
+   CONTENT: 문구·데이터는 모두 이 객체에서 수정합니다.
+   [확인 필요] 표시는 공식 자료로 교체해야 하는 항목입니다.
+   ========================================================= */
+const CONTENT = {
+  brand: "HYUNDAI STEEL",
+  nav: [
+    { id: "about",    label: "회사소개" },
+    { id: "products", label: "제품·브랜드" },
+    { id: "solutions",label: "산업별 솔루션" },
+    { id: "carbon",   label: "탄소중립" },
+    { id: "news",     label: "뉴스" },
+    { id: "contact",  label: "상담문의" }
+  ],
+  ctaLabel: "상담 요청",
+
+  hero: [
+    { eyebrow: "COMPANY", title: "대한민국 산업의 뼈대,<br>현대제철",
+      desc: "자동차·건설·조선·가전 산업에 필요한 철강 소재를 공급합니다.",
+      button: "회사 소개", target: "about",
+      image: "제철소 전경 이미지 (고로·전기로 설비 원경)" },
+    { eyebrow: "LOW-CARBON STEEL", title: "탄소 배출 20% 줄인<br>저탄소 강재 HyECOsteel",
+      desc: "자사 고로 제품 대비 탄소 배출을 줄인 강재로 고객의 감축 목표를 지원합니다.",
+      button: "자세히 보기", target: "carbon",
+      image: "저탄소 강재 코일 클로즈업 이미지" },
+    { eyebrow: "GLOBAL PROJECT", title: "미국 루이지애나 HPLS<br>전기로 제철소, 2029년 양산 목표",
+      desc: "북미 자동차강판 수요에 현지에서 대응하는 전기로 제철소를 건설합니다.",
+      button: "프로젝트 보기", target: "news",
+      image: "미국 루이지애나 제철소 조감도 이미지" }
+  ],
+  heroInterval: 5000,
+
+  stats: {
+    title: "숫자로 보는 현대제철",
+    items: [
+      { value: 20,   suffix: "%",      label: "탄소 배출 감축",          note: "HyECOsteel, 자사 고로 제품 대비" },
+      { value: 58,   suffix: "억 달러", label: "미국 제철소 투자",        note: "루이지애나 HPLS 프로젝트" },
+      { value: 270,  suffix: "만 톤",   label: "미국 제철소 연간 생산",    note: "자동차강판" },
+      { value: null, suffix: "",       label: "국내 사업장",             note: "[확인 필요]" }
+    ],
+    source: "출처: 현대제철 발표"
+  },
+
+  about: {
+    title: "회사소개",
+    lead: "현대제철은 고로와 전기로를 함께 운영하며 판재, 봉형강, 강관까지 산업 전반에 철강 소재를 공급하는 종합 철강사입니다.",
+    points: [
+      { h: "누구인가", p: "자동차·건설·조선·가전 등 국내외 핵심 산업의 소재 공급사" },
+      { h: "무엇을 공급하나", p: "판재·봉형강·강관 제품과 고객 맞춤 솔루션" },
+      { h: "왜 지금인가", p: "저탄소 강재와 미국 현지 생산으로 공급망·탄소 규제에 함께 대응" }
+    ],
+    image: "회사 본사 또는 생산 현장 이미지"
+  },
+
+  products: {
+    title: "제품·브랜드",
+    lead: "산업별 요구에 맞춘 대표 브랜드입니다.",
+    brands: [
+      { name: "H CORE",     desc: "건설용 프리미엄 강재",        button: "H CORE 알아보기" },
+      { name: "H SOLUTION", desc: "자동차 고객 맞춤 솔루션",     button: "H SOLUTION 알아보기" },
+      { name: "ULTREX",     desc: "자동차용 초고장력 강재",      button: "ULTREX 알아보기" },
+      { name: "HyECOsteel", desc: "저탄소 강재",                button: "HyECOsteel 알아보기" }
+    ],
+    tabs: [
+      { key: "plate", label: "판재", items: [
+        { name: "열연강판", desc: "구조용·자동차 부품용 기초 소재" },
+        { name: "냉연·도금강판", desc: "자동차 외판·가전 외장재" },
+        { name: "후판", desc: "선박·해양구조물·교량용 두꺼운 강판" } ] },
+      { key: "bar", label: "봉형강", items: [
+        { name: "철근", desc: "건축·토목 콘크리트 보강재" },
+        { name: "H형강", desc: "건축물·플랜트 골조용 강재" },
+        { name: "일반형강", desc: "산업 설비·구조물용 형강" } ] },
+      { key: "pipe", label: "강관", items: [
+        { name: "구조용 강관", desc: "건축·토목 구조물용" },
+        { name: "배관용 강관", desc: "에너지·유체 수송용" },
+        { name: "자동차용 강관", desc: "차체·샤시 부품용" } ] }
+    ]
+  },
+
+  solutions: {
+    title: "산업별 솔루션",
+    lead: "고객 산업을 선택하면 맞춤 상담으로 연결됩니다.",
+    items: [
+      { icon: "car",    name: "자동차·모빌리티",   desc: "경량화·충돌 안전을 위한 고강도 강판 솔루션" },
+      { icon: "build",  name: "건설·인프라",       desc: "내진·고강도 건설용 강재와 시공 효율 개선" },
+      { icon: "ship",   name: "조선·해양풍력",     desc: "선박·해상풍력 구조물용 후판 공급" },
+      { icon: "home",   name: "가전",             desc: "외관 품질과 가공성을 갖춘 표면처리 강판" },
+      { icon: "chip",   name: "데이터센터·반도체", desc: "대형 시설 골조·설비용 강재 공급" },
+      { icon: "energy", name: "에너지·강관",       desc: "에너지 수송·플랜트용 강관 솔루션" }
+    ]
+  },
+
+  carbon: {
+    title: "고객의 탄소중립을 함께 만드는 철강",
+    lead: "공정 전환부터 저탄소 제품 공급까지, 고객의 공급망 탄소 감축을 함께 준비합니다.",
+    steps: [
+      { n: "STEP 1", h: "전기로-고로 복합 공정", p: "전기로와 고로를 결합해 공정 단계의 배출을 줄입니다." },
+      { n: "STEP 2", h: "저탄소 제품 확대", p: "HyECOsteel 등 저탄소 강재 공급을 늘립니다." },
+      { n: "STEP 3", h: "2050 넷제로", p: "2050년 탄소중립 달성을 목표로 합니다." }
+    ],
+    button: "제품 탄소 데이터 요청",
+    image: "전기로 조업 현장 와이드 이미지"
+  },
+
+  news: {
+    title: "최신 뉴스",
+    items: [
+      { date: "2026.09", title: "미국 루이지애나 HPLS 전기로 제철소 기공식", image: "기공식 현장 사진" },
+      { date: "2026.02", title: "탄소저감강판(HyECOsteel) 양산 시작", image: "저탄소 강판 생산 라인 사진" },
+      { date: "[확인 필요]", title: "데이터센터·반도체로 수요처 확대", image: "데이터센터 건설 현장 사진" }
+    ],
+    more: "더보기"
+  },
+
+  contact: {
+    title: "상담 요청",
+    lead: "필요한 제품과 산업을 알려 주시면 담당 영업팀이 연락드립니다.",
+    industries: ["자동차·모빌리티", "건설·인프라", "조선·해양풍력", "가전", "데이터센터·반도체", "에너지·강관", "기타"],
+    productsInterest: ["H CORE", "H SOLUTION", "ULTREX", "HyECOsteel", "판재", "봉형강", "강관"],
+    privacy: "상담을 위해 회사명, 담당자, 연락처, 이메일을 수집하며 상담 완료 후 [확인 필요] 기간 보관 후 파기합니다.",
+    success: { title: "상담 요청이 접수되었습니다", desc: "담당 영업팀이 2영업일 안에 연락드립니다." }
+  },
+
+  footer: {
+    address: "본사 주소: [확인 필요]",
+    phone: "대표 전화: [확인 필요]",
+    links: ["개인정보 처리방침", "윤리경영 제보"],
+    sns: ["YouTube", "LinkedIn", "Instagram", "Blog"],
+    copyright: "© HYUNDAI STEEL. All rights reserved. (교육용 프로토타입 · 실제 회사 사이트가 아닙니다)"
+  },
+
+  badge: "교육용 프로토타입"
+};
+</script>
+
+<style>
+:root{
+  --primary:#003C7E;
+  --accent:#0072CE;
+  --bg-light:#F5F6F8;
+  --bg-band:#8A8F96;
+  --text:#222222;
+  --text-sub:#555B63;        /* #F5F6F8 위에서도 AA 통과 */
+  --line:#DDE1E6;
+  --white:#FFFFFF;
+  --error:#C62828;
+  --ph:#D3D7DC;              /* 이미지 자리표시 */
+  --radius:12px;
+  --header-h:72px;
+  --max:1200px;
+  --shadow:0 6px 24px rgba(0,30,70,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--text);line-height:1.6;background:var(--white);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--primary);color:#fff;padding:10px 16px;border-radius:6px;z-index:200}
+.skip:focus{top:12px}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.sec-head{margin-bottom:40px}
+.sec-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.sec-title{font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.3;margin-top:6px;color:var(--primary)}
+.sec-lead{margin-top:12px;color:var(--text-sub);font-size:17px;max-width:720px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;
+  border-radius:999px;font-weight:700;font-size:16px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-white{background:#fff;color:var(--primary)}
+.btn-white:hover{background:var(--bg-light)}
+
+/* 이미지 자리표시 */
+.ph{background:var(--ph);color:#3A3F45;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:14px;font-weight:600;padding:16px;border-radius:var(--radius);position:relative}
+.ph::before{content:"IMAGE";position:absolute;top:10px;left:12px;font-size:11px;letter-spacing:.1em;opacity:.7}
+
+/* ===== 1. 헤더 ===== */
+.header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(255,255,255,.97);
+  border-bottom:1px solid transparent;transition:box-shadow .25s,border-color .25s}
+.header.scrolled{box-shadow:0 2px 16px rgba(0,0,0,.08);border-color:var(--line)}
+.header .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.02em;color:var(--primary);white-space:nowrap}
+.logo span{color:var(--accent)}
+.gnb{display:flex;align-items:center;gap:4px}
+.gnb a{padding:10px 14px;font-weight:600;font-size:16px;border-radius:8px;white-space:nowrap}
+.gnb a:hover,.gnb a.active{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;width:48px;height:48px;border-radius:8px;align-items:center;justify-content:center}
+.hamburger span,.hamburger span::before,.hamburger span::after{display:block;width:24px;height:2px;background:var(--primary);position:relative;transition:.25s}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0}
+.hamburger span::before{top:-7px}.hamburger span::after{top:7px}
+.hamburger[aria-expanded="true"] span{background:transparent}
+.hamburger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.hamburger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* ===== 2. 히어로 ===== */
+.hero{position:relative;background:var(--primary);color:#fff;overflow:hidden;padding:0}
+.hero-track{display:grid;min-height:560px}
+.slide{grid-area:1/1;width:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;
+  max-width:var(--max);margin:0 auto;padding:64px 24px 112px;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.is-active{opacity:1;visibility:visible}
+.slide .eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;color:#BFDBFF}
+.slide h2{font-size:clamp(30px,4.4vw,52px);line-height:1.25;font-weight:800;margin:12px 0 16px}
+.slide p{font-size:18px;color:#E3ECF7;max-width:520px;margin-bottom:28px}
+.slide .ph{min-height:340px;background:#5E6E82;color:#fff}
+.slide .ph::before{color:#fff}
+.hero-ctrl{position:absolute;left:0;right:0;bottom:36px;z-index:5}
+.hero-ctrl .container{display:flex;align-items:center;gap:12px}
+.bars{display:flex;gap:10px;flex:1;max-width:520px}
+.bar{flex:1;height:32px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:6px;color:#D6E4F5;font-size:12px;font-weight:600;text-align:left}
+.bar .track{display:block;width:100%;height:4px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.bar .fill{display:block;height:100%;width:0;background:#fff}
+.bar.is-active{color:#fff}
+.bar .lbl{align-self:flex-start}
+.pause{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#fff}
+.pause svg{width:14px;height:14px;fill:currentColor}
+
+/* ===== 3. 숫자 ===== */
+.stats{background:var(--bg-light)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{background:#fff;border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow);border-top:4px solid var(--accent);display:flex;flex-direction:column}
+.stat .label{font-weight:700;font-size:16px}
+.stat .num{font-size:clamp(36px,4vw,48px);font-weight:900;color:var(--primary);line-height:1.2;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:.45em;font-weight:700;margin-left:4px}
+.stat .num.tbd{font-size:24px;color:var(--error)}
+.stat .note{color:var(--text-sub);font-size:14px;flex:1}
+.stat .src{margin-top:16px;font-size:12px;color:var(--text-sub);border-top:1px solid var(--line);padding-top:10px}
+
+/* 회사소개 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-points{margin-top:28px;display:grid;gap:16px}
+.about-points li{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius)}
+.about-points .k{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.about-points h3{font-size:17px;color:var(--primary)}
+.about-points p{color:var(--text-sub);font-size:15px}
+.about-grid .ph{min-height:400px}
+
+/* ===== 4. 제품 ===== */
+.products{background:var(--bg-light)}
+.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.brand{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s}
+.brand:hover{transform:translateY(-4px)}
+.brand .ph{border-radius:0;min-height:160px}
+.brand .body{padding:24px;display:flex;flex-direction:column;flex:1}
+.brand h3{font-size:22px;font-weight:900;color:var(--primary);letter-spacing:.01em}
+.brand p{color:var(--text-sub);margin:6px 0 20px;flex:1}
+.brand .btn{min-height:44px;font-size:15px}
+.tabs{margin-top:64px}
+.tabs h3{font-size:22px;margin-bottom:16px}
+.tablist{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:24px}
+.tab{padding:12px 24px;font-weight:700;font-size:17px;color:var(--text-sub);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected="true"]{color:var(--primary);border-color:var(--primary)}
+.tab:hover{color:var(--primary)}
+.tabpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tabpanel[hidden]{display:none}
+.pcard{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.pcard .ph{border-radius:0;min-height:140px}
+.pcard div.t{padding:18px 20px}
+.pcard h4{font-size:18px;color:var(--primary)}
+.pcard p{font-size:15px;color:var(--text-sub)}
+
+/* ===== 5. 산업별 솔루션 ===== */
+.solutions{background:var(--bg-band)}
+.solutions .sec-eyebrow{color:#0A1F3A}
+.solutions .sec-title{color:#0A1F3A}
+.solutions .sec-lead{color:#14181D}          /* #8A8F96 위 대비 확보 */
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sol{position:relative;background:#fff;border-radius:var(--radius);padding:32px 28px;min-height:200px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;transition:box-shadow .25s}
+.sol:hover,.sol:focus-within{box-shadow:0 10px 32px rgba(0,0,0,.18)}
+.sol .ico{width:56px;height:56px;border-radius:14px;background:var(--bg-light);display:flex;align-items:center;justify-content:center;color:var(--primary);margin-bottom:18px}
+.sol .ico svg{width:30px;height:30px}
+.sol h3{font-size:20px;color:var(--primary)}
+.sol .more{margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.sol:hover .more,.sol:focus-within .more{opacity:1;transform:none}
+.sol .more p{color:var(--text-sub);font-size:15px}
+.sol .more a{display:inline-block;margin-top:8px;font-weight:700;color:var(--accent);padding:4px 0}
+.sol .more a:hover{text-decoration:underline}
+@media (hover:none){.sol .more{opacity:1;transform:none}}
+
+/* ===== 6. 탄소중립 ===== */
+.carbon{padding-top:0}
+.carbon-banner{position:relative;background:linear-gradient(100deg,var(--primary) 0%,#00509E 100%);color:#fff;padding:80px 0 72px}
+.carbon-banner .container{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.carbon-banner .sec-eyebrow{color:#BFDBFF}
+.carbon-banner .sec-title{color:#fff}
+.carbon-banner .sec-lead{color:#E3ECF7}
+.carbon-banner .ph{min-height:240px;background:#5E6E82;color:#fff}
+.carbon-banner .ph::before{color:#fff}
+.roadmap{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.road-step{position:relative;padding:0 20px;text-align:center}
+.road-step .dot{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#fff;border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--primary);font-size:20px;position:relative;z-index:1}
+.road-step:last-child .dot{background:var(--primary);border-color:var(--primary);color:#fff}
+.road-step:not(:last-child)::after{content:"";position:absolute;top:32px;left:calc(50% + 40px);right:calc(-50% + 40px);height:4px;background:linear-gradient(90deg,var(--accent),var(--primary));}
+.road-step:not(:last-child)::before{content:"";position:absolute;top:26px;right:calc(-50% + 34px);border:8px solid transparent;border-left:12px solid var(--primary);z-index:1}
+.road-step .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.road-step h3{font-size:20px;color:var(--primary);margin:4px 0 6px}
+.road-step p{font-size:15px;color:var(--text-sub)}
+.carbon .cta-row{margin-top:48px;text-align:center}
+
+/* ===== 7. 뉴스 ===== */
+.news{background:var(--bg-light)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ncard{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ncard .ph{border-radius:0;min-height:180px}
+.ncard .t{padding:22px 24px;display:flex;flex-direction:column;flex:1}
+.ncard time{font-size:14px;font-weight:700;color:var(--accent)}
+.ncard time.tbd{color:var(--error)}
+.ncard h3{font-size:18px;margin:6px 0 16px;flex:1;line-height:1.45}
+.ncard a{font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
+.ncard a:hover{color:var(--accent);text-decoration:underline}
+
+/* ===== 8. 상담 폼 ===== */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+.contact-info{background:var(--primary);color:#fff;border-radius:var(--radius);padding:40px 32px;align-self:start}
+.contact-info .sec-eyebrow{color:#BFDBFF}
+.contact-info .sec-title{color:#fff}
+.contact-info .sec-lead{color:#E3ECF7}
+.contact-info ul{margin-top:24px;display:grid;gap:10px;font-size:15px;color:#E3ECF7}
+.contact-info li::before{content:"✓";margin-right:8px;color:#BFDBFF;font-weight:900}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-weight:700;font-size:15px}
+.req{color:var(--error);margin-left:2px}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field select,.field textarea{
+  width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #8C939B;border-radius:8px;font:inherit;font-size:16px;color:var(--text);background:#fff}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:3px solid rgba(0,114,206,.25);outline-offset:0}
+.field [aria-invalid="true"]{border-color:var(--error)}
+.err{color:var(--error);font-size:14px;font-weight:600;min-height:0}
+.err:empty{display:none}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer;margin:0}
+.chip span{display:inline-block;padding:9px 16px;border:1.5px solid #8C939B;border-radius:999px;font-size:15px;font-weight:600;transition:.15s}
+.chip input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;padding:16px;background:var(--bg-light);border-radius:8px}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary);flex:0 0 auto}
+.agree small{display:block;color:var(--text-sub);font-size:13px;font-weight:400;margin-top:2px}
+.form-actions{grid-column:1/-1}
+.form-actions .btn{min-width:200px}
+.done{text-align:center;padding:64px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-light)}
+.done .check{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
+.done h3{font-size:26px;color:var(--primary)}
+.done p{margin:8px 0 24px;color:var(--text-sub);font-size:17px}
+
+/* ===== 9. 푸터 ===== */
+.footer{background:#14202F;color:#C9D1DB;padding:64px 0 96px;font-size:15px}
+.footer .logo{color:#fff}
+.footer .logo span{color:#7FB8EC}
+.f-top{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;padding-bottom:32px;border-bottom:1px solid #2C3A4C}
+.f-info p{margin-top:6px}
+.sitemap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}
+.sitemap a:hover{color:#fff;text-decoration:underline}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px}
+.f-links{display:flex;gap:20px;flex-wrap:wrap}
+.f-links a{font-weight:700;color:#fff}
+.f-links a:hover{text-decoration:underline}
+.sns{display:flex;gap:10px}
+.sns a{width:40px;height:40px;border-radius:50%;background:#24344A;display:flex;align-items:center;justify-content:center;color:#fff}
+.sns a:hover{background:var(--accent)}
+.sns svg{width:18px;height:18px;fill:currentColor}
+.copy{margin-top:20px;font-size:13px;color:#A9B4C2}
+
+/* 고정 요소 */
+.badge{position:fixed;right:16px;bottom:16px;z-index:150;background:#222;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none}
+.to-top{position:fixed;right:16px;bottom:64px;z-index:140;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--accent)}
+.to-top svg{width:22px;height:22px}
+
+/* 떠오르는 애니메이션 */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 반응형 ===== */
+@media (max-width:1100px){
+  .hamburger{display:inline-flex}
+  .gnb{position:fixed;top:var(--header-h);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px 24px 24px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);
+    transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s;max-height:calc(100vh - var(--header-h));overflow:auto}
+  .gnb.open{transform:none;opacity:1;visibility:visible}
+  .gnb a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:17px}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  section{padding:72px 0}
+  .slide{grid-template-columns:1fr;padding:48px 24px 112px;gap:28px}
+  .slide .ph{min-height:200px;order:2}
+  .hero-track{min-height:0}
+  .about-grid,.contact-wrap,.carbon-banner .container,.f-top{grid-template-columns:1fr}
+  .about-grid .ph{min-height:260px}
+  .sol-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .tabpanel{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:600px){
+  :root{--header-h:64px}
+  .container{padding:0 20px}
+  section{padding:56px 0}
+  .logo{font-size:19px}
+  .header .cta{display:none}
+  .slide{padding:40px 20px 104px}
+  .slide p{font-size:16px}
+  .slide .ph{min-height:160px}
+  .bar .lbl{display:none}
+  .stat-grid,.brand-grid,.sol-grid,.news-grid,.tabpanel,form{grid-template-columns:1fr}
+  .stat{padding:24px 20px}
+  .tab{padding:12px 16px;flex:1}
+  .sol{min-height:0}
+  .roadmap{grid-template-columns:1fr;gap:28px}
+  .road-step{display:grid;grid-template-columns:64px 1fr;gap:0 16px;text-align:left;padding:0}
+  .road-step .dot{margin:0;grid-row:span 3}
+  .road-step:not(:last-child)::after{top:68px;left:30px;right:auto;width:4px;height:calc(100% - 44px);background:linear-gradient(180deg,var(--accent),var(--primary))}
+  .road-step:not(:last-child)::before{display:none}
+  .contact-info{padding:28px 22px}
+  .sitemap{grid-template-columns:repeat(2,1fr)}
+  .form-actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">본문 바로가기</a>
+
+<!-- 1. 헤더 -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#top" class="logo" id="logo" aria-label="HYUNDAI STEEL 홈으로"></a>
+    <nav aria-label="주 메뉴">
+      <ul class="gnb" id="gnb"></ul>
+    </nav>
+    <div class="header-right">
+      <a href="#contact" class="btn btn-accent cta" id="headerCta"></a>
+      <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 2. 히어로 -->
+  <section class="hero" id="top" aria-roledescription="carousel" aria-label="주요 소식">
+    <div class="hero-track" id="heroTrack" aria-live="off"></div>
+    <div class="hero-ctrl">
+      <div class="container">
+        <div class="bars" id="heroBars" role="group" aria-label="슬라이드 선택"></div>
+        <button class="pause" id="heroPause" aria-label="자동 전환 일시정지"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 숫자 -->
+  <section class="stats" id="stats" aria-labelledby="stats-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">KEY FIGURES</p>
+        <h2 class="sec-title" id="stats-title"></h2>
+      </div>
+      <div class="stat-grid reveal" id="statGrid"></div>
+    </div>
+  </section>
+
+  <!-- 회사소개 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="reveal">
+        <p class="sec-eyebrow">ABOUT</p>
+        <h2 class="sec-title" id="about-title"></h2>
+        <p class="sec-lead" id="aboutLead"></p>
+        <ol class="about-points" id="aboutPoints"></ol>
+      </div>
+      <div class="ph reveal" role="img" id="aboutImg"></div>
+    </div>
+  </section>
+
+  <!-- 4. 제품·브랜드 -->
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">PRODUCTS &amp; BRANDS</p>
+        <h2 class="sec-title" id="products-title"></h2>
+        <p class="sec-lead" id="productsLead"></p>
+      </div>
+      <div class="brand-grid reveal" id="brandGrid"></div>
+      <div class="tabs reveal">
+        <h3>제품군별 대표 제품</h3>
+        <div class="tablist" role="tablist" aria-label="제품군" id="tablist"></div>
+        <div id="tabpanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 산업별 솔루션 -->
+  <section class="solutions" id="solutions" aria-labelledby="solutions-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">INDUSTRY SOLUTIONS</p>
+        <h2 class="sec-title" id="solutions-title"></h2>
+        <p class="sec-lead" id="solutionsLead"></p>
+      </div>
+      <ul class="sol-grid reveal" id="solGrid"></ul>
+    </div>
+  </section>
+
+  <!-- 6. 탄소중립 -->
+  <section class="carbon" id="carbon" aria-labelledby="carbon-title">
+    <div class="carbon-banner">
+      <div class="container">
+        <div class="reveal">
+          <p class="sec-eyebrow">CARBON NEUTRAL</p>
+          <h2 class="sec-title" id="carbon-title"></h2>
+          <p class="sec-lead" id="carbonLead"></p>
+        </div>
+        <div class="ph reveal" role="img" id="carbonImg"></div>
+      </div>
+    </div>
+    <div class="container">
+      <ol class="roadmap reveal" id="roadmap" aria-label="탄소중립 3단계 로드맵"></ol>
+      <div class="cta-row reveal"><a href="#contact" class="btn btn-primary" id="carbonBtn" data-interest="HyECOsteel"></a></div>
+    </div>
+  </section>
+
+  <!-- 7. 뉴스 -->
+  <section class="news" id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">NEWSROOM</p>
+        <h2 class="sec-title" id="news-title"></h2>
+      </div>
+      <div class="news-grid reveal" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8. 상담 요청 -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container contact-wrap">
+      <div class="contact-info reveal">
+        <p class="sec-eyebrow">CONTACT</p>
+        <h2 class="sec-title" id="contact-title"></h2>
+        <p class="sec-lead" id="contactLead"></p>
+        <ul>
+          <li>필수 항목(*)만 입력해도 접수됩니다</li>
+          <li>관심 제품은 여러 개 선택할 수 있습니다</li>
+          <li>담당 영업팀이 2영업일 안에 연락드립니다</li>
+        </ul>
+      </div>
+      <div class="reveal" id="formArea">
+        <form id="contactForm" novalidate>
+          <p class="field full" style="font-size:14px;color:var(--text-sub)"><span><span class="req" aria-hidden="true">*</span> 표시는 필수 항목입니다.</span></p>
+          <div class="field">
+            <label for="company">회사명<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="company" name="company" required autocomplete="organization" aria-describedby="company-err">
+            <p class="err" id="company-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="name">담당자<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-err">
+            <p class="err" id="name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="phone">연락처<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000" aria-describedby="phone-err">
+            <p class="err" id="phone-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email">이메일<span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com" aria-describedby="email-err">
+            <p class="err" id="email-err" role="alert"></p>
+          </div>
+          <div class="field full">
+            <label for="industry">산업 (선택)</label>
+            <select id="industry" name="industry"><option value="">선택해 주세요</option></select>
+          </div>
+          <fieldset class="field full">
+            <legend>관심 제품 (복수 선택)</legend>
+            <div class="chips" id="interestChips"></div>
+          </fieldset>
+          <div class="field full">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" placeholder="필요한 제품, 수량, 납기 등을 적어 주세요."></textarea>
+          </div>
+          <div class="field full">
+            <label class="agree" for="agree">
+              <input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err agree-desc">
+              <span>개인정보 수집·이용에 동의합니다<span class="req" aria-hidden="true">*</span>
+                <small id="agree-desc"></small></span>
+            </label>
+            <p class="err" id="agree-err" role="alert"></p>
+          </div>
+          <div class="form-actions"><button type="submit" class="btn btn-accent">상담 요청 보내기</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. 푸터 -->
+<footer class="footer">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-info">
+        <p class="logo" id="footLogo"></p>
+        <p id="footAddr"></p>
+        <p id="footPhone"></p>
+      </div>
+      <nav aria-label="사이트맵"><ul class="sitemap" id="sitemap"></ul></nav>
+    </div>
+    <div class="f-bottom">
+      <div class="f-links" id="footLinks"></div>
+      <div class="sns" id="sns"></div>
+    </div>
+    <p class="copy" id="copy"></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="맨 위로 가기">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="badge" id="badge" aria-hidden="false"></div>
+
+<script>
+(function(){
+  const C = CONTENT;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ph = (desc, cls='') => `<div class="ph ${cls}" role="img" aria-label="${esc(desc)}">${esc(desc)}</div>`;
+
+  const ICONS = {
+    car:'<path d="M5 17h14M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>',
+    build:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/>',
+    ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M12 9V3M9 5h6"/>',
+    home:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M8 6h1M8 13v4"/>',
+    chip:'<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    energy:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+  };
+  const SNS = {
+    YouTube:'<path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15V9l5.8 3z"/>',
+    LinkedIn:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.3h-4v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-4z"/>',
+    Instagram:'<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM12 2.2c-2.7 0-3 0-4 .1C3.6 2.5 2.5 3.6 2.3 8 2.2 9 2.2 9.3 2.2 12s0 3 .1 4c.2 4.4 1.3 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c4.4-.2 5.5-1.3 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-4.4-1.3-5.5-5.7-5.7-1-.1-1.3-.1-4-.1z"/>',
+    Blog:'<path d="M4 4h16v12H8l-4 4zM8 8h8M8 12h5"/>'
+  };
+  const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+
+  /* ---------- 렌더링 ---------- */
+  $('#logo').innerHTML = 'HYUNDAI <span>STEEL</span>';
+  $('#gnb').innerHTML = C.nav.map(n => `<li><a href="#${n.id}" data-id="${n.id}">${esc(n.label)}</a></li>`).join('');
+  $('#headerCta').textContent = C.ctaLabel;
+
+  // 히어로
+  $('#heroTrack').innerHTML = C.hero.map((s,i) => `
+    <div class="slide${i===0?' is-active':''}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${C.hero.length}" ${i?'aria-hidden="true"':''}>
+      <div>
+        <p class="eyebrow">${esc(s.eyebrow)}</p>
+        <h2>${s.title}</h2>
+        <p>${esc(s.desc)}</p>
+        <a href="#${s.target}" class="btn btn-white" ${i?'tabindex="-1"':''}>${esc(s.button)} →</a>
+      </div>
+      ${ph(s.image)}
+    </div>`).join('');
+  $('#heroBars').innerHTML = C.hero.map((s,i) => `
+    <button class="bar${i===0?' is-active':''}" data-i="${i}" aria-label="${i+1}번 슬라이드: ${esc(s.title.replace(/<br>/g,' '))}" aria-current="${i===0}">
+      <span class="lbl">0${i+1}</span><span class="track"><span class="fill"></span></span>
+    </button>`).join('');
+
+  // 숫자
+  $('#stats-title').textContent = C.stats.title;
+  $('#statGrid').innerHTML = C.stats.items.map(s => `
+    <div class="stat">
+      <p class="label">${esc(s.label)}</p>
+      ${s.value === null
+        ? `<p class="num tbd">[확인 필요]</p>`
+        : `<p class="num" data-to="${s.value}" aria-label="${s.value}${esc(s.suffix)}"><span class="cnt" aria-hidden="true">0</span><small aria-hidden="true">${esc(s.suffix)}</small></p>`}
+      <p class="note">${esc(s.note)}</p>
+      <p class="src">${esc(C.stats.source)}</p>
+    </div>`).join('');
+
+  // 회사소개
+  $('#about-title').textContent = C.about.title;
+  $('#aboutLead').textContent = C.about.lead;
+  $('#aboutPoints').innerHTML = C.about.points.map((p,i) => `<li><span class="k" aria-hidden="true">${i+1}</span><div><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></div></li>`).join('');
+  $('#aboutImg').setAttribute('aria-label', C.about.image); $('#aboutImg').textContent = C.about.image;
+
+  // 제품
+  $('#products-title').textContent = C.products.title;
+  $('#productsLead').textContent = C.products.lead;
+  $('#brandGrid').innerHTML = C.products.brands.map(b => `
+    <article class="brand">
+      ${ph(b.name + ' 대표 제품 이미지')}
+      <div class="body"><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p>
+      <a href="#contact" class="btn btn-outline" data-interest="${esc(b.name)}">${esc(b.button)}</a></div>
+    </article>`).join('');
+  $('#tablist').innerHTML = C.products.tabs.map((t,i) => `
+    <button class="tab" role="tab" id="tab-${t.key}" aria-controls="panel-${t.key}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(t.label)}</button>`).join('');
+  $('#tabpanels').innerHTML = C.products.tabs.map((t,i) => `
+    <div class="tabpanel" role="tabpanel" id="panel-${t.key}" aria-labelledby="tab-${t.key}" ${i?'hidden':''} tabindex="0">
+      ${t.items.map(p => `<div class="pcard">${ph(p.name + ' 제품 이미지')}<div class="t"><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p></div></div>`).join('')}
+    </div>`).join('');
+
+  // 솔루션
+  $('#solutions-title').textContent = C.solutions.title;
+  $('#solutionsLead').textContent = C.solutions.lead;
+  $('#solGrid').innerHTML = C.solutions.items.map(s => `
+    <li class="sol">
+      <span class="ico">${icon(s.icon)}</span>
+      <h3>${esc(s.name)}</h3>
+      <div class="more"><p>${esc(s.desc)}</p>
+        <a href="#contact" data-industry="${esc(s.name)}">상담 요청 →<span class="sr-only"> (${esc(s.name)})</span></a></div>
+    </li>`).join('');
+
+  // 탄소중립
+  $('#carbon-title').textContent = C.carbon.title;
+  $('#carbonLead').textContent = C.carbon.lead;
+  $('#carbonImg').setAttribute('aria-label', C.carbon.image); $('#carbonImg').textContent = C.carbon.image;
+  $('#roadmap').innerHTML = C.carbon.steps.map((s,i) => `
+    <li class="road-step"><span class="dot" aria-hidden="true">${i+1}</span><p class="n">${esc(s.n)}</p><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></li>`).join('');
+  $('#carbonBtn').textContent = C.carbon.button;
+
+  // 뉴스
+  $('#news-title').textContent = C.news.title;
+  $('#newsGrid').innerHTML = C.news.items.map(n => `
+    <article class="ncard">${ph(n.image)}
+      <div class="t"><time class="${n.date.includes('확인')?'tbd':''}">${esc(n.date)}</time>
+      <h3>${esc(n.title)}</h3>
+      <a href="#news">${esc(C.news.more)} →<span class="sr-only">: ${esc(n.title)}</span></a></div>
+    </article>`).join('');
+
+  // 폼
+  $('#contact-title').textContent = C.contact.title;
+  $('#contactLead').textContent = C.contact.lead;
+  $('#industry').insertAdjacentHTML('beforeend', C.contact.industries.map(i => `<option>${esc(i)}</option>`).join(''));
+  $('#interestChips').innerHTML = C.contact.productsInterest.map(p => `<label class="chip"><input type="checkbox" name="interest" value="${esc(p)}"><span>${esc(p)}</span></label>`).join('');
+  $('#agree-desc').textContent = C.contact.privacy;
+
+  // 푸터
+  $('#footLogo').innerHTML = 'HYUNDAI <span>STEEL</span>';
+  $('#footAddr').textContent = C.footer.address;
+  $('#footPhone').textContent = C.footer.phone;
+  $('#sitemap').innerHTML = C.nav.map(n => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join('');
+  $('#footLinks').innerHTML = C.footer.links.map(l => `<a href="#">${esc(l)}</a>`).join('');
+  $('#sns').innerHTML = C.footer.sns.map(s => `<a href="#" aria-label="${s} (준비 중)"><svg viewBox="0 0 24 24" aria-hidden="true">${SNS[s]}</svg></a>`).join('');
+  $('#copy').textContent = C.footer.copyright;
+  $('#badge').textContent = C.badge;
+
+  /* ---------- 헤더 / 햄버거 / 활성 메뉴 ---------- */
+  const header = $('#header'), gnb = $('#gnb'), ham = $('#hamburger'), toTop = $('#toTop');
+  const setMenu = open => { gnb.classList.toggle('open', open); ham.setAttribute('aria-expanded', open); ham.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+  ham.addEventListener('click', () => setMenu(ham.getAttribute('aria-expanded') !== 'true'));
+  gnb.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && gnb.classList.contains('open')) { setMenu(false); ham.focus(); } });
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 10);
+    toTop.classList.toggle('show', y > 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  toTop.addEventListener('click', () => { window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }); $('#logo').focus({preventScroll:true}); });
+
+  const links = [...gnb.querySelectorAll('a')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) links.forEach(a => {
+      const on = a.dataset.id === en.target.id; a.classList.toggle('active', on); on ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'); }); });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  C.nav.forEach(n => { const el = document.getElementById(n.id); if (el) spy.observe(el); });
+
+  // 앵커 이동 후 대상에 포커스(키보드 사용자)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1); const t = id && document.getElementById(id);
+    if (!t) return;
+    // 상담 링크: 산업/제품 미리 선택
+    if (a.dataset.industry) $('#industry').value = a.dataset.industry;
+    if (a.dataset.interest) { const cb = document.querySelector(`#interestChips input[value="${a.dataset.interest}"]`); if (cb) cb.checked = true; }
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1');
+    setTimeout(() => t.focus({ preventScroll:true }), reduced ? 0 : 500);
+  });
+
+  /* ---------- 히어로 슬라이더 ---------- */
+  const slides = [...document.querySelectorAll('.slide')], bars = [...document.querySelectorAll('.bar')];
+  const pauseBtn = $('#heroPause');
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  let cur = 0, start = 0, elapsed = 0, playing = !reduced, hoverPause = false, raf;
+  const go = i => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s,k) => { const on = k === cur; s.classList.toggle('is-active', on); on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden','true');
+      s.querySelectorAll('a').forEach(a => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex','-1')); });
+    bars.forEach((b,k) => { b.classList.toggle('is-active', k === cur); b.setAttribute('aria-current', k === cur); b.querySelector('.fill').style.width = k < cur ? '100%' : '0'; });
+    elapsed = 0; start = performance.now();
+  };
+  const tick = now => {
+    if (playing && !hoverPause) {
+      elapsed += now - start;
+      const p = Math.min(elapsed / C.heroInterval, 1);
+      bars[cur].querySelector('.fill').style.width = (p*100) + '%';
+      if (p >= 1) go(cur + 1);
+    }
+    start = now; raf = requestAnimationFrame(tick);
+  };
+  const setPlay = p => { playing = p; pauseBtn.innerHTML = p ? PAUSE : PLAY; pauseBtn.setAttribute('aria-label', p ? '자동 전환 일시정지' : '자동 전환 재생'); };
+  bars.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+  pauseBtn.addEventListener('click', () => setPlay(!playing));
+  const hero = $('.hero');
+  hero.addEventListener('mouseenter', () => hoverPause = true);
+  hero.addEventListener('mouseleave', () => hoverPause = false);
+  hero.addEventListener('focusin', () => hoverPause = true);
+  hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) hoverPause = false; });
+  setPlay(playing); go(0); raf = requestAnimationFrame(tick);
+
+  /* ---------- 탭 ---------- */
+  const tabs = [...document.querySelectorAll('.tab')];
+  const selectTab = (t, focus) => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t,i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const m = { ArrowRight:1, ArrowLeft:-1 }[e.key];
+      if (m) { e.preventDefault(); selectTab(tabs[(i + m + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length-1], true); }
+    });
+  });
+
+  /* ---------- 떠오르기 + 숫자 카운트 ---------- */
+  const countUp = el => {
+    const to = +el.dataset.to, span = el.querySelector('.cnt');
+    if (reduced) { span.textContent = to; return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = now => { const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      span.textContent = Math.round(to * e).toLocaleString('ko-KR'); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-to]').forEach(countUp);
+    io.unobserve(en.target);
+  }), { threshold:.15 });
+  document.querySelectorAll('.reveal').forEach(el => reduced ? (el.classList.add('in'), el.querySelectorAll('[data-to]').forEach(countUp)) : io.observe(el));
+
+  /* ---------- 상담 폼 ---------- */
+  const form = $('#contactForm');
+  const rules = {
+    company: v => v.trim() ? '' : '회사명을 입력해 주세요.',
+    name:    v => v.trim() ? '' : '담당자 이름을 입력해 주세요.',
+    phone:   v => !v.trim() ? '연락처를 입력해 주세요.' : (/^[0-9+\-\s()]{8,20}$/.test(v.trim()) ? '' : '숫자와 하이픈(-)으로 올바른 연락처를 입력해 주세요.'),
+    email:   v => !v.trim() ? '이메일을 입력해 주세요.' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : '이메일 형식이 올바르지 않습니다. (예: name@company.com)'),
+    agree:   (v, el) => el.checked ? '' : '개인정보 수집·이용에 동의해 주세요.'
+  };
+  const check = id => {
+    const el = document.getElementById(id), msg = rules[id](el.value, el);
+    document.getElementById(id + '-err').textContent = msg;
+    el.setAttribute('aria-invalid', !!msg);
+    return !msg;
+  };
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => check(id));
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    const fd = new FormData(form);
+    const payload = {
+      company: fd.get('company').trim(), name: fd.get('name').trim(),
+      phone: fd.get('phone').trim(), email: fd.get('email').trim(),
+      industry: fd.get('industry') || null, interests: fd.getAll('interest'),
+      message: fd.get('message').trim(), privacyAgreed: true,
+      submittedAt: new Date().toISOString(), source: 'hyundai-steel-mvp'
+    };
+    // TODO: CRM 연동 지점 (예: fetch('/api/leads', { method:'POST', body: JSON.stringify(payload) }))
+    console.log(JSON.stringify(payload, null, 2));
+    $('#formArea').innerHTML = `<div class="done" role="status" tabindex="-1" id="done">
+      <div class="check" aria-hidden="true">✓</div>
+      <h3>${esc(C.contact.success.title)}</h3><p>${esc(C.contact.success.desc)}</p>
+      <button class="btn btn-outline" id="again">새 문의 작성</button></div>`;
+    $('#done').focus();
+    $('#again').addEventListener('click', () => location.reload());
+  });
+})();
+</script>
+</body>
+</html>
